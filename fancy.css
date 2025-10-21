@@ -1,0 +1,98 @@
+/* fancy.css - meets assignment requirements and styles the game */
+
+:root{
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --accent: #1e66d0;
+  --text: #222;
+  --muted: #666;
+  --win: #d4f7d4;
+}
+
+body{
+  margin: 24px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Header sizes */
+h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+h2 { font-size: 1.25rem; margin-top: 1.25rem; }
+
+/* Paragraph font family (requirement) */
+p { font-family: "Georgia", serif; font-size: 1rem; margin-bottom: 1rem; }
+
+/* Links color (requirement) */
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Page card for the game */
+#game {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 360px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Game board grid */
+#game-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 8px 0 12px 0;
+}
+
+/* Cells */
+.cell {
+  width: 100%;
+  padding-top: 100%; /* square cells using aspect ratio trick */
+  position: relative;
+  background: #fafafa;
+  border: 2px solid #bbb;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #222;
+  display: inline-block;
+}
+
+/* Place text centered */
+.cell::after{
+  content: attr(data-content);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+/* The real value will be centered using the element's textContent */
+.cell { display: flex; align-items: center; justify-content: center; }
+.cell:focus { outline: 3px solid rgba(30,102,208,0.25); }
+
+/* Winning highlight */
+.cell.win {
+  background: var(--win);
+  border-color: #2aa84f;
+}
+
+/* Status and controls */
+#status { margin: 8px 0; color: var(--muted); }
+.game-controls { margin-top: 6px; }
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+button:hover { opacity: 0.95; }
+
+
+
